@@ -67,11 +67,12 @@ html { scroll-behavior: auto;}
 }
 body {
 margin: 0;
+overflow-x: clip;
 background: var(--bg);
 color: var(--ink);
 font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", system-ui, sans-serif;
 line-height: 1.65;
--webkit-font-smoothing: antialiased; overflow-x: clip;
+-webkit-font-smoothing: antialiased;
 }
 a { color: var(--brand);}
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px;}
@@ -154,7 +155,7 @@ padding-right: 40px;
 .status-chips { display: flex; gap: 8px;}
 .chip {
 flex: 1; min-height: 48px;
-padding: 8px 10px; overflow-wrap: break-word;
+padding: 8px 10px;
 font: inherit; font-size:.9rem; font-weight: 700;
 color: var(--ink-2);
 background: var(--surface);
@@ -209,16 +210,17 @@ display: flex; align-items: center; gap: 10px;
 content: ""; width: 12px; height: 26px; border-radius: 3px;
 background: var(--block-accent, var(--brand)); flex: none;
 }
-.block-head.count { font-size:.85rem; color: var(--ink-2); overflow-wrap: break-word;}
+.block-head.count { font-size:.85rem; color: var(--ink-2);}
 
 /* Block qualifier banner */
 .qualifier {
 background: var(--brand-soft);
 border: 1.5px solid var(--brand);
 border-radius: var(--radius);
-padding: 18px; min-width: 0;
+padding: 18px;
 margin-bottom: 16px;
 box-shadow: var(--shadow);
+min-width: 0;
 }
 .qualifier.q-label {
 display: inline-block; font-size:.75rem; font-weight: 900; letter-spacing:.06em;
@@ -240,7 +242,8 @@ border-radius: var(--radius);
 padding: 16px;
 box-shadow: var(--shadow);
 display: flex; flex-direction: column; gap: 8px;
-scroll-margin-top: 130px; min-width: 0;
+scroll-margin-top: 130px;
+min-width: 0;
 }
 .card.flash { animation: flash 1.6s ease;}
 @keyframes flash {
@@ -265,12 +268,14 @@ padding: 4px 11px; border-radius: 999px;
 .facts dd { margin: 0; font-size:.92rem; font-weight: 500; line-height: 1.55; min-width: 0; overflow-wrap: break-word;}
 .evidence {
 margin: 0; font-size:.82rem; line-height: 1.6; color: var(--ink-2);
-background: var(--surface-2); border-radius: 8px; padding: 8px 10px; overflow-wrap: break-word;
+background: var(--surface-2); border-radius: 8px; padding: 8px 10px;
+overflow-wrap: break-word;
 }
 .evidence b { color: var(--ink);}
 .qualifier.evidence { background: var(--surface); margin-bottom: 12px;}
-.card-note { margin: 0; font-size:.82rem; line-height: 1.6; color: var(--ink-2); overflow-wrap: break-word;}
-.links { display: grid; gap: 8px; margin-top: auto; min-width: 0;} .links > *, .link-item > * { min-width: 0; max-width: 100%; }
+.card-note { margin: 0; font-size:.82rem; line-height: 1.6; color: var(--ink-2);}
+.links { display: grid; gap: 8px; margin-top: auto; min-width: 0;}
+.links > *, .link-item > * { min-width: 0; max-width: 100%;}
 
 .btn {
 display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -301,12 +306,23 @@ background: rgba(255,255,255,.25); border-radius: 5px; padding: 1px 7px;
 }
 .btn.secondary.kind { background: var(--brand-soft);}
 @media (prefers-color-scheme: dark) {.btn.kind { background: rgba(12,21,18,.18);}.btn.secondary.kind { background: var(--brand-soft);}}
-.btn svg { flex: none;} 
+.btn svg { flex: none;}
+.btn-label { flex: 1 1 auto; min-width: 0;}
 .link-item { display: grid; gap: 3px; min-width: 0;}
 .pdf-direct { justify-self: center; max-width: 100%; min-width: 0; text-align: center; font-size:.78rem; font-weight: 500; line-height: 1.4; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; padding: 2px 6px;}
 .pdf-direct:hover { color: var(--brand);}
 .pdf-direct-inline { font-size:.82em; font-weight: 500; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;}
 .pdf-direct-inline:hover { color: var(--brand);}
+
+/* ---------- Narrow screens: keep buttons inside the card ---------- */
+.tabs-list > li, .field, .chip { min-width: 0;}
+.card-note { overflow-wrap: break-word;}
+@media (max-width: 480px) {
+.card { padding: 14px;}
+.qualifier { padding: 14px;}
+.btn { padding: 10px 12px; gap: 6px;}
+.chip { padding: 8px 6px; font-size:.85rem;}
+}
 
 .empty {
 display: none;
@@ -357,14 +373,14 @@ background: var(--surface); border: 1px solid var(--line);
 border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
 }
 .note h3 { margin: 0 0 10px; font-size: 1rem; font-weight: 900; display: flex; align-items: center; gap: 8px;}
-.note ul { margin: 0; padding-left: 1.25em; font-size:.9rem; color: var(--ink-2); overflow-wrap: break-word;}
+.note ul { margin: 0; padding-left: 1.25em; font-size:.9rem; color: var(--ink-2);}
 .note li { margin-bottom: 6px;}
 .note li b { color: var(--ink);}
-.note p { margin: 0 0 8px; font-size:.9rem; color: var(--ink-2); overflow-wrap: break-word;}
+.note p { margin: 0 0 8px; font-size:.9rem; color: var(--ink-2);}
 footer { border-top: 1px solid var(--line); margin-top: 26px; padding: 20px 0 34px; font-size:.83rem; color: var(--ink-3);}
 footer p { margin: 0 0 6px;}
 [hidden] { display: none!important;}
-.btn-label { flex: 1 1 auto; min-width: 0; } .tabs-list > li, .field, .chip { min-width: 0; } @media (max-width: 480px) { .card, .qualifier { padding: 14px; } .btn { padding: 10px 12px; gap: 6px; } .chip { padding: 8px 6px; font-size: .85rem; } } </style>
+</style>
 </head>
 <body>
 <header class="hero">
@@ -439,7 +455,8 @@ footer p { margin: 0 0 6px;}
 <li>調査日は<b>2026年11月2日</b>。各都道府県・ブロックの連盟／協会公式サイトを実際に開いて確認した。</li>
 <li>対象は<b>第35回全国小学生バドミントン選手権大会（全小）の予選</b>で、<b>2026年4月以降実施分</b>のみ。ABC大会・若葉カップ・新人戦などは対象外。</li>
 <li><b>確認済み</b>は、結果ページまたは結果PDFを開き、2026年度の全小予選の結果であることを確認できたものだけ。</li>
-<li>集計：都道府県47地域中<b>36地域</b>、ブロック9地域中<b>8地域</b>が確認済み（計44件）。要確認3地域（三重・岐阜・新潟）、結果未掲載3地域（京都・大阪・東海ブロック）、情報未発見6地域。</li>
+<li>集計：都道府県47地域中<b>36地域</b>、ブロック9地域中<b>9地域</b>が確認済み（計45件）。要確認3地域（三重・岐阜・新潟）、結果未掲載2地域（京都・大阪）、情報未発見6地域。</li>
+<li>2026年12月5日、日本小学生バドミントン連盟の第35回大会ページでブロック予選結果の集約掲載を確認し、東海ブロックを確認済みに更新しました。</li>
 <li>「情報未発見」は、本調査の範囲で公式結果に到達できなかったという意味で、予選が開催されていないことを断定するものではない。</li>
 </ul>
 </div>
@@ -451,6 +468,7 @@ footer p { margin: 0 0 6px;}
 <li><b>三重県</b>は「団体戦兼東海予選」と個人戦選考の関係が未確定のため要確認としている。</li>
 <li><b>四国ブロック</b>の結果PDFは保存フォルダ名に「2025」とあるが、内容は2026年第35回大会のもの。</li>
 <li>日本小学生連盟の第35回大会ページには、ブロック予選結果の集約掲載はまだない（2026年11月1日時点）。</li>
+<li><a href="https://www.syoubad.jp/taikai/zensyou/zensyou35/index.html" target="_blank" rel="noopener">日本小学生バドミントン連盟 第35回大会ページ（ブロック予選結果の集約）</a></li>
 </ul>
 </div>
 <div class="note">
@@ -462,7 +480,6 @@ footer p { margin: 0 0 6px;}
 <li><b>島根</b>：県予選の結果記事なし（中国大会での県勢入賞報告のみ）。次は県協会の小学生カテゴリを確認する。</li>
 <li><b>岡山</b>：見つかるのはABC関連のみ。次は県協会サイトの精査と主要クラブの発信を確認する。</li>
 <li><b>山口</b>：県予選の2026年結果は未発見。次は県協会の大会結果欄を確認する。</li>
-<li><b>東海ブロック</b>：開催は確認済みだが公式結果は未掲載。次は主催者発表と静岡県小学生連盟を確認する。</li>
 </ul>
 </div>
 </div>
@@ -518,7 +535,8 @@ qualifier: {
 t: "なの花薬局カップ 第45回北海道小学生バドミントン大会",
 s: "published",
 e: "公式速報サイトを開き、シングルス・ダブルス全種目の結果を確認。",
-links: [{ label: "ブロック予選の結果を見る（単・複）", url: "http://badminton.weblike.jp/syougakusei/20260829_result.htm", type: "Web"}]
+links: [{ label: "ブロック予選の結果を見る（単・複）", url: "http://badminton.weblike.jp/syougakusei/20260829_result.htm", type: "Web"}],
+off: [{ label: "日本小学生連盟のブロック予選結果PDF", url: "https://www.syoubad.jp/taikai/zensyou/zensyou35/file/yosen/hokkaido.pdf", type: "PDF"}]
 },
 prefs: [
 {
@@ -538,7 +556,10 @@ t: "第32回東北小学生バドミントン大会 兼 第35回全国小学生�
 s: "published",
 e: "結果速報ページを開き、シングルス・ダブルス全種目の結果を確認。",
 links: [{ label: "ブロック予選の結果を見る（単・複／結果速報）", url: "https://badminton-iwate.net/httpdocs/20260926tohoku/20260926_result.htm", type: "Web"}],
-off: [{ label: "東北大会 特設ページ（岩手県協会）", url: "https://badminton-iwate.net/tohoku-junior-2026", type: "Web"}]
+off: [
+{ label: "東北大会 特設ページ（岩手県協会）", url: "https://badminton-iwate.net/tohoku-junior-2026", type: "Web"},
+{ label: "日本小学生連盟のブロック予選結果PDF", url: "https://www.syoubad.jp/taikai/zensyou/zensyou35/file/yosen/tohoku.pdf", type: "PDF"}
+]
 },
 prefs: [
 {
@@ -608,7 +629,10 @@ t: "第21回関東小学生バドミントン選手権大会 兼 第35回全国�
 s: "published",
 e: "結果PDFを開き、シングルス・ダブルス全種目の対戦結果を確認。",
 links: [{ label: "ブロック予選の結果PDF（単・複）", url: "https://birdgunmael.com/wp-content/uploads/2026/10/5b38f9e4ee4f7ee13c5d0c7f8159092a.pdf", type: "PDF"}],
-off: [{ label: "関東連盟 大会結果ページ", url: "https://www.kantoebf.com/game/001940/", type: "Web"}]
+off: [
+{ label: "関東連盟 大会結果ページ", url: "https://www.kantoebf.com/game/001940/", type: "Web"},
+{ label: "日本小学生連盟のブロック予選結果PDF", url: "https://www.syoubad.jp/taikai/zensyou/zensyou35/file/yosen/kanto.pdf", type: "PDF"}
+]
 },
 prefs: [
 {
@@ -618,7 +642,8 @@ s: "published",
 e: "結果PDFを開き、シングルス・ダブルス全種目の結果を確認。",
 links: [
 { label: "全小 県予選の結果PDF（単・複）", url: "https://ibasyoubadoren.sakura.ne.jp/images/taikai/R08/260712zensho_kekka.pdf", type: "PDF"}
-]
+],
+off: [{ label: "日本小学生連盟の開催地予選結果PDF", url: "https://www.syoubad.jp/taikai/zensyou/zensyou35/file/yosen/ibaraki.pdf", type: "PDF"}]
 },
 {
 n: "栃木県",
@@ -711,7 +736,8 @@ links: [
 ],
 off: [
 { label: "大会速報・結果（北信越小学生バドミントン連盟）", url: "https://beixinyuexiaoxueshengbadomintonlianmeng.webnode.jp/%e7%a9%ba%e7%99%bd%e3%83%9a%e3%83%bc%e3%82%b8/", type: "Web"},
-{ label: "ブロック予選の結果報告（石川県ジュニア連盟）", url: "https://shichuanxian.webnode.jp/%E5%8C%97%E4%BF%A1%E8%B6%8A%E4%BA%88%E9%81%B8/", type: "Web"}
+{ label: "ブロック予選の結果報告（石川県ジュニア連盟）", url: "https://shichuanxian.webnode.jp/%E5%8C%97%E4%BF%A1%E8%B6%8A%E4%BA%88%E9%81%B8/", type: "Web"},
+{ label: "日本小学生連盟のブロック予選結果PDF", url: "https://www.syoubad.jp/taikai/zensyou/zensyou35/file/yosen/hokushinetsu.pdf", type: "PDF"}
 ]
 },
 prefs: [
@@ -769,8 +795,9 @@ links: [
 id: "tokai", name: "東海", accent: "#b3812e",
 qualifier: {
 t: "第38回東海小学生バドミントン選手権大会（個人戦）",
-s: "unpublished",
-e: "開催は確認できたが、公式結果は未掲載（集約先では主催者の発表待ち）。"
+s: "published",
+e: "日本小学生バドミントン連盟の集約結果PDFを開き、シングルス・ダブルスの全結果を確認。",
+links: [{ label: "東海ブロック予選の結果PDF（単・複）", url: "https://www.syoubad.jp/taikai/zensyou/zensyou35/file/yosen/tokai.pdf", type: "PDF"}]
 },
 prefs: [
 {
@@ -827,7 +854,10 @@ s: "published",
 e: "結果PDF（Google Drive）にシングルス・ダブルスの両方が含まれていることを運営者が確認（Driveのため当調査環境では本文の直接確認は未了）。",
 note: "主リンクは結果PDF（Google Drive）。Driveのリンクはビューアを介さずブラウザで直接開けます。",
 links: [{ label: "ブロック予選の結果PDF（単・複／Google Drive）", url: "https://drive.google.com/file/d/1PZ7AvVp1mK1sFxRJklILOrEwQvPVFSip/view?usp=drive_link", type: "PDF"}],
-off: [{ label: "ブロック予選の結果を見る（県外大会情報・滋賀県小学生連盟）", url: "https://sites.google.com/view/shigabad-shouren/%E7%9C%8C%E5%A4%96%E5%A4%A7%E4%BC%9A%E6%83%85%E5%A0%B1", type: "Web"}]
+off: [
+{ label: "ブロック予選の結果を見る（県外大会情報・滋賀県小学生連盟）", url: "https://sites.google.com/view/shigabad-shouren/%E7%9C%8C%E5%A4%96%E5%A4%A7%E4%BC%9A%E6%83%85%E5%A0%B1", type: "Web"},
+{ label: "日本小学生連盟のブロック予選結果PDF", url: "https://www.syoubad.jp/taikai/zensyou/zensyou35/file/yosen/kinki.pdf", type: "PDF"}
+]
 },
 prefs: [
 {
@@ -905,7 +935,8 @@ links: [
 ],
 off: [
 { label: "ブロック予選の結果PDF（ベスト8）", url: "http://tottori-ken-bad.sakura.ne.jp/wp/wp-content/uploads/2026/10/618d56a04315b9ccc46a36ba1e4b74fd.pdf", type: "PDF"},
-{ label: "2026年度 中国大会情報（鳥取県協会）", url: "https://tottori-ken-bad.sakura.ne.jp/wp/2026%E5%B9%B4%E5%BA%A6%E3%80%80%E4%B8%AD%E5%9B%BD%E5%A4%A7%E4%BC%9A%E6%83%85%E5%A0%B1/", type: "Web"}
+{ label: "2026年度 中国大会情報（鳥取県協会）", url: "https://tottori-ken-bad.sakura.ne.jp/wp/2026%E5%B9%B4%E5%BA%A6%E3%80%80%E4%B8%AD%E5%9B%BD%E5%A4%A7%E4%BC%9A%E6%83%85%E5%A0%B1/", type: "Web"},
+{ label: "日本小学生連盟のブロック予選結果PDF", url: "https://www.syoubad.jp/taikai/zensyou/zensyou35/file/yosen/chugoku.pdf", type: "PDF"}
 ]
 },
 prefs: [
@@ -958,7 +989,8 @@ e: "結果PDF（予選リーグ・決勝トーナメント）を開き、シン�
 links: [
 { label: "予選リーグ戦の結果PDF（単・複）", url: "https://ehime.heteml.net/jr/2026/2025_sikokuburoku/Preliminary%20league%20results.pdf", type: "PDF"},
 { label: "決勝トーナメントの結果PDF（単・複）", url: "https://ehime.heteml.net/jr/2026/2025_sikokuburoku/Final%20Tournament%20Results.pdf", type: "PDF"}
-]
+],
+off: [{ label: "日本小学生連盟のブロック予選結果PDF", url: "https://www.syoubad.jp/taikai/zensyou/zensyou35/file/yosen/shikoku1.pdf", type: "PDF"}]
 },
 prefs: [
 {
@@ -1010,7 +1042,10 @@ t: "第43回全九州小学生バドミントン選手権大会 兼 第35回全�
 s: "published",
 e: "結果PDFを開き、シングルス・ダブルス全種目の対戦結果を確認。",
 links: [{ label: "ブロック予選の結果PDF（単・複）", url: "https://www.nagasaki-bad.com/files/libs/1760/20261101142512783.pdf", type: "PDF"}],
-off: [{ label: "開催地県・長崎県協会", url: "https://www.nagasaki-bad.com/", type: "Web"}]
+off: [
+{ label: "開催地県・長崎県協会", url: "https://www.nagasaki-bad.com/", type: "Web"},
+{ label: "日本小学生連盟のブロック予選結果PDF", url: "https://www.syoubad.jp/taikai/zensyou/zensyou35/file/yosen/kyushu.pdf", type: "PDF"}
+]
 },
 prefs: [
 {
@@ -1105,7 +1140,7 @@ var QFACTS = {
 "tohoku": {d: "2026年9月26〜27日", v: "北上総合体育館"},
 "kanto": {d: "2026年10月17〜18日", v: "ALSOKぐんまアリーナ"},
 "hokuriku": {d: "2026年10月11日", v: "セーレンドリームアリーナ"},
-"tokai": {d: "2026年10月11日", v: "北里アリーナ富士"},
+"tokai": {d: "2026年10月11日", v: "富士総合運動公園 北里アリーナ富士"},
 "kinki": {d: "2026年10月25日"},
 "chugoku": {d: "2026年10月10〜11日", v: "米子産業体育館"},
 "shikoku": {d: "2026年10月3〜4日", v: "愛媛県総合運動公園体育館"},
@@ -1182,7 +1217,7 @@ var pdf = isPdfUrl(l.url);
 var href = pdf? viewerUrl(l.url): l.url;
 var label = l.label + (pdf? "（ビューア）": "");
 var btn = '<a class="btn' + (secondary? " secondary": "") + '" href="' + href + '" target="_blank" rel="noopener">' +
-'<span class="kind">' + l.type + '</span>' + label + ICON_EXT + '</a>';
+'<span class="kind">' + l.type + '</span><span class="btn-label">' + label + '</span>' + ICON_EXT + '</a>';
 if (pdf) {
 html += '<div class="link-item">' + btn +
 '<a class="pdf-direct" href="' + l.url + '" target="_blank" rel="noopener">直接開く（ダウンロード）</a></div>';
